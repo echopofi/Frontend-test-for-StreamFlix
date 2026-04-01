@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamFlix - Premium Movie Streaming</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'netflix-red': '#E50914',
+                        'netflix-red-dark': '#B20710',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-950 text-white min-h-screen">
+
+    <!-- ============================================
+         NAVIGATION BAR - Mobile Responsive
+    -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8">
+            <div class="flex items-center justify-between h-14 sm:h-16 lg:h-20">
+                
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 bg-netflix-red rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2zm0 2v12h16V6H4zm2 2h2v8H6V8zm4 0h8v2h-4v1h4v2h-4v3h-4V8z"/>
+                        </svg>
+                    </div>
+                    <span class="text-lg sm:text-xl lg:text-2xl font-bold text-white">Stream<span class="text-netflix-red">Flix</span></span>
+                </div>
+                
+                <!-- Desktop Navigation (hidden on mobile) -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <div class="flex items-center space-x-6 text-sm font-medium">
+                        <a href="#home" class="category-tab text-white hover:text-netflix-red">Home</a>
+                        <a href="#trending" class="category-tab text-gray-400 hover:text-white">Trending</a>
+                        <a href="#new-releases" class="category-tab text-gray-400 hover:text-white">New Releases</a>
+                        <a href="#premium" class="category-tab text-gray-400 hover:text-white">Premium</a>
+                        <a href="#faq" class="category-tab text-gray-400 hover:text-white">FAQ</a>
+                    </div>
+                </div>
+                
+                <!-- Right Side Icons -->
+                <div class="flex items-center space-x-2 sm:space-x-4">
+                    
+                    <!-- Mobile Menu Toggle (Checkbox Hack) -->
+                    <input type="checkbox" id="mobile-menu-toggle" class="mobile-menu-toggle hidden">
+                    <label for="mobile-menu-toggle" class="lg:hidden flex flex-col justify-center items-center w-10 h-10 cursor-pointer z-50">
+                        <span class="menu-line block w-6 h-0.5 bg-white mb-1.5 transition-all duration-300"></span>
+                        <span class="menu-line block w-6 h-0.5 bg-white mb-1.5 transition-all duration-300"></span>
+                        <span class="menu-line block w-6 h-0.5 bg-white transition-all duration-300"></span>
+                    </label>
+                    
+                    <!-- Mobile Menu -->
+                    <div class="mobile-menu fixed inset-0 bg-black/98 z-40 flex-col items-center justify-center hidden lg:hidden pt-16">
+                        <div class="flex flex-col items-center space-y-6 text-xl font-medium">
+                            <a href="#home" class="text-white hover:text-netflix-red transition-colors" onclick="document.getElementById('mobile-menu-toggle').checked = false">Home</a>
+                            <a href="#trending" class="text-gray-300 hover:text-white transition-colors" onclick="document.getElementById('mobile-menu-toggle').checked = false">Trending</a>
+                            <a href="#new-releases" class="text-gray-300 hover:text-white transition-colors" onclick="document.getElementById('mobile-menu-toggle').checked = false">New Releases</a>
+                            <a href="#premium" class="text-gray-300 hover:text-white transition-colors" onclick="document.getElementById('mobile-menu-toggle').checked = false">Premium</a>
+                            <a href="#faq" class="text-gray-300 hover:text-white transition-colors" onclick="document.getElementById('mobile-menu-toggle').checked = false">FAQ</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Language Dropdown -->
+                    <div class="relative group">
+                        <button class="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 text-gray-300 hover:text-white transition-colors" aria-label="Select Language">
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
+                            </svg>
+                        </button>
+                        <div class="language-dropdown absolute right-0 mt-2 w-48 bg-slate-900 border border-slate-700 rounded-lg shadow-xl z-50">
+                            <div class="py-2">
+                                <a href="#" class="flex items-center px-4 py-2 text-sm text-white bg-slate-800">
+                                    <span class="mr-2">🇺🇸</span> English (EN)
+                                </a>
+                                <a href="#" class="flex items-center px-4 py-2 text-sm text-gray-400 hover:bg-slate-800 hover:text-white">
+                                    <span class="mr-2">🇪🇸</span> Spanish (ES)
+                                </a>
+                                <a href="#" class="flex items-center px-4 py-2 text-sm text-gray-400 hover:bg-slate-800 hover:text-white">
+                                    <span class="mr-2">🇫🇷</span> French (FR)
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Settings -->
+                    <button class="text-gray-300 hover:text-white transition-colors hidden sm:block" aria-label="Settings">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </button>
+                    
+                    <!-- User Profile -->
+                    <div class="relative group">
+                        <div class="w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 rounded-full bg-gradient-to-br from-red-500 to-pink-600 flex items-center justify-center cursor-pointer ring-2 ring-transparent hover:ring-netflix-red transition-all">
+                            <span class="text-xs sm:text-sm font-semibold">JD</span>
+                        </div>
+                        <div class="profile-dropdown absolute right-0 mt-2 w-56 bg-slate-900 border border-slate-700 rounded-lg shadow-xl z-50">
+                            <div class="p-4 border-b border-slate-700">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-red-500 to-pink-600 flex items-center justify-center">
+                                        <span class="font-semibold">JD</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium">John Doe</p>
+                                        <p class="text-xs text-gray-400">Premium Member</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="py-2">
+                                <a href="#" class="flex items-center px-4 py-2 text-sm text-gray-300 hover:bg-slate-800 hover:text-white">Manage Profiles</a>
+                                <a href="#" class="flex items-center px-4 py-2 text-sm text-gray-300 hover:bg-slate-800 hover:text-white">Settings</a>
+                                <a href="#" class="flex items-center px-4 py-2 text-sm text-gray-300 hover:bg-slate-800 hover:text-white">Account</a>
+                            </div>
+                            <div class="py-2 border-t border-slate-700">
+                                <a href="#" class="flex items-center px-4 py-2 text-sm text-gray-300 hover:bg-slate-800 hover:text-white">Sign Out</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         HERO SECTION - Mobile Responsive
+    -->
+    <section id="home" class="relative min-h-screen">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1920&q=80" alt="Featured Movie" class="w-full h-full object-cover">
+            <div class="hero-gradient absolute inset-0"></div>
+        </div>
+        
+        <div class="relative z-10 flex items-center min-h-screen">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24">
+                <div class="max-w-xl sm:max-w-2xl lg:max-w-2xl px-2 sm:px-0">
+                    
+                    <!-- Quality Badges -->
+                    <div class="flex flex-wrap items-center gap-2 mb-3 sm:mb-4">
+                        <span class="inline-flex items-center px-2 py-0.5 sm:px-3 sm:py-1 rounded-full text-xs sm:text-sm font-bold bg-gradient-to-r from-yellow-400 to-orange-500 text-black">
+                            4K ULTRA HD
+                        </span>
+                        <span class="px-2 py-0.5 sm:px-3 sm:py-1 rounded-full text-xs bg-white/20 text-white">HDR</span>
+                        <span class="px-2 py-0.5 sm:px-3 sm:py-1 rounded-full text-xs bg-white/20 text-white">DOLBY</span>
+                    </div>
+                    
+                    <h1 class="text-2xl sm:text-4xl md:text-5xl lg:text-7xl font-extrabold mb-2 sm:mb-4 leading-tight">
+                        Night of the <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-pink-500">Eternal</span>
+                    </h1>
+                    
+                    <!-- Meta Info -->
+                    <div class="flex flex-wrap items-center gap-2 sm:gap-4 text-xs sm:text-sm mb-2 sm:mb-4">
+                        <span class="text-green-400 font-semibold">98% Match</span>
+                        <span class="text-gray-300">2024</span>
+                        <span class="text-gray-300">2h 34m</span>
+                        <span class="px-1.5 py-0.5 border border-gray-500 rounded text-xs">TV-MA</span>
+                        <span class="px-1.5 py-0.5 border border-gray-500 rounded text-xs">4K</span>
+                    </div>
+                    
+                    <!-- Rating -->
+                    <div class="flex items-center gap-2 mb-2 sm:mb-4">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                        </svg>
+                        <span class="text-sm sm:text-lg font-semibold">8.7</span>
+                        <span class="text-gray-400 text-xs sm:text-sm">• Sci-Fi, Thriller, Action</span>
+                    </div>
+                    
+                    <!-- Description -->
+                    <p class="text-gray-300 text-xs sm:text-base lg:text-lg mb-4 sm:mb-6 lg:mb-8 leading-relaxed line-clamp-3 sm:line-clamp-none">
+                        In a dystopian future where time has become a currency, a young rebel discovers she can manipulate the fabric of reality...
+                    </p>
+                    
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-3 sm:gap-4">
+                        <button class="flex items-center justify-center px-6 sm:px-8 py-2.5 sm:py-3 bg-white text-black font-semibold rounded-lg hover:bg-gray-200 transition-colors">
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                            Play
+                        </button>
+                        <button class="flex items-center justify-center px-4 sm:px-6 py-2.5 sm:py-3 bg-gray-500/50 backdrop-blur-sm text-white font-semibold rounded-lg hover:bg-gray-500/70 transition-colors">
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            More Info
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Progress Bar -->
+        <div class="absolute bottom-16 sm:bottom-20 left-0 right-0 z-10 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-xl sm:max-w-md">
+                <div class="flex items-center justify-between mb-1 text-xs sm:text-sm">
+                    <span class="text-gray-400">Resume where you left off</span>
+                    <span class="text-gray-300">47:23 / 2h 34m</span>
+                </div>
+                <div class="w-full h-1 bg-gray-700 rounded-full overflow-hidden">
+                    <div class="w-[30%] h-full bg-netflix-red rounded-full"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         TRENDING NOW - Mobile Responsive Horizontal Scroll
+    -->
+    <section id="trending" class="relative z-20 -mt-8 sm:-mt-16 pb-6 sm:pb-8">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8">
+            <h2 class="text-lg sm:text-xl lg:text-2xl font-bold mb-3 sm:mb-4 flex items-center">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6 mr-2 text-orange-500" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M17.66 11.2C17.43 10.9 17.15 10.64 16.89 10.38C16.22 9.78 15.46 9.35 14.82 8.72C13.33 7.26 13 4.85 13.95 3C13 3.23 12.17 3.75 11.46 4.32C8.87 6.4 7.85 10.07 9.07 13.22C9.11 13.32 9.15 13.42 9.15 13.55C9.15 13.77 9 13.97 8.8 14.05C8.57 14.15 8.33 14.09 8.14 13.93C8.08 13.88 8.04 13.83 8 13.76C6.87 12.33 6.69 10.28 7.45 8.64C5.78 10 4.87 12.3 5 14.47C5.06 14.97 5.12 15.47 5.29 15.97C5.43 16.57 5.7 17.17 6 17.7C7.08 19.43 8.95 20.67 10.96 20.92C13.1 21.19 15.39 20.8 17.03 19.32C18.86 17.66 19.5 15 18.56 12.72L18.43 12.46C18.22 12 17.66 11.2 17.66 11.2Z"/>
+                </svg>
+                Trending Now
+            </h2>
+            
+            <!-- Horizontal Scroll - Touch Friendly -->
+            <div class="flex gap-2 sm:gap-4 overflow-x-auto scrollbar-hide pb-4 snap-x snap-mandatory">
+                
+                <!-- Movie Card 1 -->
+                <div class="flex-shrink-0 w-28 sm:w-36 md:w-44 lg:w-56 snap-start">
+                    <input type="checkbox" id="modal-1" class="modal-trigger" autocomplete="off">
+                    <label for="modal-1" class="block cursor-pointer">
+                        <div class="movie-card relative rounded-lg sm:rounded-xl overflow-hidden aspect-[2/3] group">
+                            <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=400&q=80" alt="The Last Frontier" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            <div class="absolute bottom-0 left-0 right-0 p-2 sm:p-3 transform translate-y-2 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all">
+                                <p class="text-xs sm:text-sm font-medium truncate">The Last Frontier</p>
+                                <p class="text-xs text-gray-400">Action • 2h 15m</p>
+                            </div>
+                        </div>
+                    </label>
+                    <label for="modal-1" class="modal-backdrop fixed inset-0 bg-black z-40 cursor-pointer"></label>
+                    
+                    <!-- Modal -->
+                    <div class="movie-modal fixed inset-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:w-[90%] sm:max-w-xl md:max-w-2xl lg:max-w-3xl z-50 p-4 sm:p-0">
+                        <div class="bg-slate-900 rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl h-full sm:h-auto max-h-[85vh] overflow-y-auto">
+                            <div class="relative h-40 sm:h-48 md:h-64">
+                                <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=800&q=80" alt="The Last Frontier" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+                                <label for="modal-1" class="absolute top-2 right-2 sm:top-4 sm:right-4 w-8 h-8 bg-black/50 rounded-full flex items-center justify-center cursor-pointer hover:bg-black/70 transition-colors" aria-label="Close">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                    </svg>
+                                </label>
+                                <div class="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 flex flex-wrap gap-2">
+                                    <span class="px-2 py-0.5 sm:px-3 sm:py-1 bg-red-600 text-white text-xs sm:text-sm font-bold rounded">18+</span>
+                                    <span class="px-2 py-0.5 sm:px-3 sm:py-1 bg-yellow-500 text-black text-xs font-bold rounded">Family Safe</span>
+                                </div>
+                                <div class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4">
+                                    <span class="px-2 py-1 bg-black/50 rounded text-xs flex items-center">
+                                        <svg class="w-3 h-3 sm:w-4 sm:h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM4 12h4v2H4v-2zm10 6H4v-2h10v2zm6 0h-4v-2h4v2zm0-4H10v-2h10v2z"/>
+                                        </svg>
+                                        CC
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="p-4 sm:p-6">
+                                <h3 class="text-lg sm:text-xl md:text-2xl font-bold mb-2">The Last Frontier</h3>
+                                <div class="flex flex-wrap items-center gap-2 sm:gap-4 text-xs sm:text-sm mb-3 sm:mb-4">
+                                    <span class="text-green-400 font-semibold">94% Match</span>
+                                    <span class="text-gray-400">2024</span>
+                                    <span class="text-gray-400">2h 15m</span>
+                                    <span class="text-gray-400">HD</span>
+                                </div>
+                                <p class="text-gray-300 text-sm sm:text-base mb-4 sm:mb-6">A group of survivors venture into the unknown wilderness after a global catastrophe, facing both the dangers of nature and the darkness within themselves.</p>
+                                <div class="flex gap-2 sm:gap-3">
+                                    <button class="flex-1 flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 bg-white text-black font-semibold rounded-lg hover:bg-gray-200 transition-colors text-sm sm:text-base">
+                                        <svg class="w-4 h-4 sm:w-5 sm:h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                        Play
+                                    </button>
+                                    <button class="px-3 sm:px-4 py-2 sm:py-3 bg-gray-700 rounded-lg hover:bg-gray-600" aria-label="Add">
+                                        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                                        </svg>
+                                    </button>
+                                    <button class="px-3 sm:px-4 py-2 sm:py-3 bg-gray-700 rounded-lg hover:bg-gray-600" aria-label="Share">
+                                        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Movie Card 2 - Premium -->
+                <div class="flex-shrink-0 w-28 sm:w-36 md:w-44 lg:w-56 snap-start">
+                    <input type="checkbox" id="modal-2" class="modal-trigger" autocomplete="off">
+                    <label for="modal-2" class="block cursor-pointer">
+                        <div class="movie-card relative rounded-lg sm:rounded-xl overflow-hidden aspect-[2/3] group">
+                            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=400&q=80" alt="Premium Exclusive" class="w-full h-full object-cover">
+                            <div class="absolute top-1 right-1 sm:top-2 sm:right-2 premium-badge">
+                                <div class="w-6 h-6 sm:w-8 sm:h-8 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center shadow-lg">
+                                    <svg class="w-4 h-4 sm:w-5 sm:h-5 text-yellow-900" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            <div class="absolute bottom-0 left-0 right-0 p-2 sm:p-3 transform translate-y-2 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all">
+                                <p class="text-xs sm:text-sm font-medium truncate">Premium Exclusive</p>
+                                <p class="text-xs text-gray-400">Drama • 2h 45m</p>
+                            </div>
+                        </div>
+                    </label>
+                    <label for="modal-2" class="modal-backdrop fixed inset-0 bg-black z-40 cursor-pointer"></label>
+                    <div class="movie-modal fixed inset-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:w-[90%] sm:max-w-xl md:max-w-2xl lg:max-w-3xl z-50 p-4 sm:p-0">
+                        <div class="bg-slate-900 rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl h-full sm:h-auto max-h-[85vh] overflow-y-auto">
+                            <div class="relative h-40 sm:h-48 md:h-64">
+                                <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800&q=80" alt="Premium Exclusive" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+                                <label for="modal-2" class="absolute top-2 right-2 sm:top-4 sm:right-4 w-8 h-8 bg-black/50 rounded-full flex items-center justify-center cursor-pointer hover:bg-black/70">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                                </label>
+                                <span class="absolute top-2 left-2 sm:top-4 sm:left-4 px-2 py-0.5 sm:px-3 sm:py-1 bg-gradient-to-r from-yellow-400 to-yellow-600 text-black text-xs sm:text-sm font-bold rounded flex items-center">
+                                    <svg class="w-3 h-3 sm:w-4 sm:h-4 mr-1" fill="currentColor" viewBox="0 0 24 24"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>
+                                    PREMIUM
+                                </span>
+                            </div>
+                            <div class="p-4 sm:p-6">
+                                <h3 class="text-lg sm:text-xl md:text-2xl font-bold mb-2">Premium Exclusive</h3>
+                                <div class="flex items-center justify-center p-3 sm:p-4 bg-yellow-500/10 rounded-lg mb-4 sm:mb-6">
+                                    <svg class="w-5 h-5 sm:w-6 sm:h-6 text-yellow-500 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/>
+                                    </svg>
+                                    <span class="text-yellow-500 font-medium text-sm sm:text-base">Premium subscribers only</span>
+                                </div>
+                                <button class="w-full flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-yellow-500 to-yellow-600 text-black font-semibold rounded-lg text-sm sm:text-base">
+                                    <svg class="w-4 h-4 sm:w-5 sm:h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/></svg>
+                                    Unlock with Premium
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Movie Card 3 -->
+                <div class="flex-shrink-0 w-28 sm:w-36 md:w-44 lg:w-56 snap-start">
+                    <input type="checkbox" id="modal-3" class="modal-trigger" autocomplete="off">
+                    <label for="modal-3" class="block cursor-pointer">
+                        <div class="movie-card relative rounded-lg sm:rounded-xl overflow-hidden aspect-[2/3] group">
+                            <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=400&q=80" alt="Digital Dreams" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            <div class="absolute bottom-0 left-0 right-0 p-2 sm:p-3 transform translate-y-2 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all">
+                                <p class="text-xs sm:text-sm font-medium truncate">Digital Dreams</p>
+                                <p class="text-xs text-gray-400">Sci-Fi • 1h 58m</p>
+                            </div>
+                        </div>
+                    </label>
+                    <label for="modal-3" class="modal-backdrop fixed inset-0 bg-black z-40 cursor-pointer"></label>
+                    <div class="movie-modal fixed inset-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:w-[90%] sm:max-w-xl md:max-w-2xl lg:max-w-3xl z-50 p-4 sm:p-0">
+                        <div class="bg-slate-900 rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl h-full sm:h-auto max-h-[85vh] overflow-y-auto">
+                            <div class="relative h-40 sm:h-48 md:h-64">
+                                <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=800&q=80" alt="Digital Dreams" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+                                <label for="modal-3" class="absolute top-2 right-2 sm:top-4 sm:right-4 w-8 h-8 bg-black/50 rounded-full flex items-center justify-center cursor-pointer hover:bg-black/70">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                                </label>
+                            </div>
+                            <div class="p-4 sm:p-6">
+                                <h3 class="text-lg sm:text-xl md:text-2xl font-bold mb-2">Digital Dreams</h3>
+                                <div class="flex flex-wrap gap-2 sm:gap-4 text-xs sm:text-sm mb-3 sm:mb-4">
+                                    <span class="text-green-400 font-semibold">91% Match</span>
+                                    <span class="text-gray-400">2024 • 1h 58m</span>
+                                </div>
+                                <p class="text-gray-300 text-sm sm:text-base mb-4 sm:mb-6">A mind-bending journey through the digital realm where reality blurs with imagination.</p>
+                                <button class="w-full flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 bg-white text-black font-semibold rounded-lg hover:bg-gray-200 transition-colors text-sm sm:text-base">
+                                    <svg class="w-4 h-4 sm:w-5 sm:h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                    Play
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Movie Card 4 -->
+                <div class="flex-shrink-0 w-28 sm:w-36 md:w-44 lg:w-56 snap-start">
+                    <input type="checkbox" id="modal-4" class="modal-trigger" autocomplete="off">
+                    <label for="modal-4" class="block cursor-pointer">
+                        <div class="movie-card relative rounded-lg sm:rounded-xl overflow-hidden aspect-[2/3] group">
+                            <img src="https://images.unsplash.com/photo-1535016120720-40c646be5580?w=400&q=80" alt="Silent Thunder" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            <div class="absolute bottom-0 left-0 right-0 p-2 sm:p-3 transform translate-y-2 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all">
+                                <p class="text-xs sm:text-sm font-medium truncate">Silent Thunder</p>
+                                <p class="text-xs text-gray-400">Action • 2h 05m</p>
+                            </div>
+                        </div>
+                    </label>
+                    <label for="modal-4" class="modal-backdrop fixed inset-0 bg-black z-40 cursor-pointer"></label>
+                    <div class="movie-modal fixed inset-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:w-[90%] sm:max-w-xl md:max-w-2xl lg:max-w-3xl z-50 p-4 sm:p-0">
+                        <div class="bg-slate-900 rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl h-full sm:h-auto max-h-[85vh] overflow-y-auto">
+                            <div class="relative h-40 sm:h-48 md:h-64">
+                                <img src="https://images.unsplash.com/photo-1535016120720-40c646be5580?w=800&q=80" alt="Silent Thunder" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+                                <label for="modal-4" class="absolute top-2 right-2 sm:top-4 sm:right-4 w-8 h-8 bg-black/50 rounded-full flex items-center justify-center cursor-pointer hover:bg-black/70">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                                </label>
+                            </div>
+                            <div class="p-4 sm:p-6">
+                                <h3 class="text-lg sm:text-xl md:text-2xl font-bold mb-2">Silent Thunder</h3>
+                                <div class="flex flex-wrap gap-2 sm:gap-4 text-xs sm:text-sm mb-3 sm:mb-4">
+                                    <span class="text-green-400 font-semibold">88% Match</span>
+                                    <span class="text-gray-400">2024 • 2h 05m</span>
+                                </div>
+                                <p class="text-gray-300 text-sm sm:text-base mb-4 sm:mb-6">When silence speaks louder than words, one warrior must face their greatest fear.</p>
+                                <button class="w-full flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 bg-white text-black font-semibold rounded-lg hover:bg-gray-200 transition-colors text-sm sm:text-base">
+                                    <svg class="w-4 h-4 sm:w-5 sm:h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                    Play
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Movie Card 5 -->
+                <div class="flex-shrink-0 w-28 sm:w-36 md:w-44 lg:w-56 snap-start">
+                    <input type="checkbox" id="modal-5" class="modal-trigger" autocomplete="off">
+                    <label for="modal-5" class="block cursor-pointer">
+                        <div class="movie-card relative rounded-lg sm:rounded-xl overflow-hidden aspect-[2/3] group">
+                            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400&q=80" alt="Midnight Echo" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            <div class="absolute bottom-0 left-0 right-0 p-2 sm:p-3 transform translate-y-2 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all">
+                                <p class="text-xs sm:text-sm font-medium truncate">Midnight Echo</p>
+                                <p class="text-xs text-gray-400">Mystery • 1h 52m</p>
+                            </div>
+                        </div>
+                    </label>
+                    <label for="modal-5" class="modal-backdrop fixed inset-0 bg-black z-40 cursor-pointer"></label>
+                    <div class="movie-modal fixed inset-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:w-[90%] sm:max-w-xl md:max-w-2xl lg:max-w-3xl z-50 p-4 sm:p-0">
+                        <div class="bg-slate-900 rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl h-full sm:h-auto max-h-[85vh] overflow-y-auto">
+                            <div class="relative h-40 sm:h-48 md:h-64">
+                                <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=800&q=80" alt="Midnight Echo" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+                                <label for="modal-5" class="absolute top-2 right-2 sm:top-4 sm:right-4 w-8 h-8 bg-black/50 rounded-full flex items-center justify-center cursor-pointer hover:bg-black/70">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                                </label>
+                            </div>
+                            <div class="p-4 sm:p-6">
+                                <h3 class="text-lg sm:text-xl md:text-2xl font-bold mb-2">Midnight Echo</h3>
+                                <div class="flex flex-wrap gap-2 sm:gap-4 text-xs sm:text-sm mb-3 sm:mb-4">
+                                    <span class="text-green-400 font-semibold">85% Match</span>
+                                    <span class="text-gray-400">2024 • 1h 52m</span>
+                                </div>
+                                <p class="text-gray-300 text-sm sm:text-base mb-4 sm:mb-6">Unravel the mystery that haunts the night and discover the truth behind the whispers.</p>
+                                <button class="w-full flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 bg-white text-black font-semibold rounded-lg hover:bg-gray-200 transition-colors text-sm sm:text-base">
+                                    <svg class="w-4 h-4 sm:w-5 sm:h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                    Play
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Movie Card 6 - Premium -->
+                <div class="flex-shrink-0 w-28 sm:w-36 md:w-44 lg:w-56 snap-start">
+                    <input type="checkbox" id="modal-6" class="modal-trigger" autocomplete="off">
+                    <label for="modal-6" class="block cursor-pointer">
+                        <div class="movie-card relative rounded-lg sm:rounded-xl overflow-hidden aspect-[2/3] group">
+                            <img src="https://images.unsplash.com/photo-1514306191717-452ec28c7814?w=400&q=80" alt="Golden Age" class="w-full h-full object-cover">
+                            <div class="absolute top-1 right-1 sm:top-2 sm:right-2 premium-badge">
+                                <div class="w-6 h-6 sm:w-8 sm:h-8 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center shadow-lg">
+                                    <svg class="w-4 h-4 sm:w-5 sm:h-5 text-yellow-900" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            <div class="absolute bottom-0 left-0 right-0 p-2 sm:p-3 transform translate-y-2 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all">
+                                <p class="text-xs sm:text-sm font-medium truncate">Golden Age</p>
+                                <p class="text-xs text-gray-400">Documentary • 1h 45m</p>
+                            </div>
+                        </div>
+                    </label>
+                    <label for="modal-6" class="modal-backdrop fixed inset-0 bg-black z-40 cursor-pointer"></label>
+                    <div class="movie-modal fixed inset-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:w-[90%] sm:max-w-xl md:max-w-2xl lg:max-w-3xl z-50 p-4 sm:p-0">
+                        <div class="bg-slate-900 rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl h-full sm:h-auto max-h-[85vh] overflow-y-auto">
+                            <div class="relative h-40 sm:h-48 md:h-64">
+                                <img src="https://images.unsplash.com/photo-1514306191717-452ec28c7814?w=800&q=80" alt="Golden Age" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+                                <label for="modal-6" class="absolute top-2 right-2 sm:top-4 sm:right-4 w-8 h-8 bg-black/50 rounded-full flex items-center justify-center cursor-pointer hover:bg-black/70">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                                </label>
+                            </div>
+                            <div class="p-4 sm:p-6">
+                                <h3 class="text-lg sm:text-xl md:text-2xl font-bold mb-2">Golden Age</h3>
+                                <div class="flex flex-wrap gap-2 sm:gap-4 text-xs sm:text-sm mb-3 sm:mb-4">
+                                    <span class="text-green-400 font-semibold">97% Match</span>
+                                    <span class="text-gray-400">2024 • 1h 45m</span>
+                                </div>
+                                <p class="text-gray-300 text-sm sm:text-base mb-4 sm:mb-6">Explore the golden era of cinema and discover the legends that shaped Hollywood.</p>
+                                <button class="w-full flex items-center justify-center px-4 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-yellow-500 to-yellow-600 text-black font-semibold rounded-lg text-sm sm:text-base">
+                                    <svg class="w-4 h-4 sm:w-5 sm:h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/></svg>
+                                    Premium Access
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         NEW RELEASES - Mobile Responsive
+    -->
+    <section id="new-releases" class="relative z-20 py-6 sm:py-8">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8">
+            <h2 class="text-lg sm:text-xl lg:text-2xl font-bold mb-3 sm:mb-4 flex items-center">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6 mr-2 text-red-500" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                </svg>
+                New Releases
+            </h2>
+            
+            <div class="flex gap-2 sm:gap-4 overflow-x-auto scrollbar-hide pb-4 snap-x snap-mandatory">
+                
+                <!-- Movie Cards 7-12 (same pattern as above, abbreviated) -->
+                <div class="flex-shrink-0 w-28 sm:w-36 md:w-44 lg:w-56 snap-start">
+                    <input type="checkbox" id="modal-7" class="modal-trigger" autocomplete="off">
+                    <label for="modal-7" class="block cursor-pointer">
+                        <div class="movie-card relative rounded-lg sm:rounded-xl overflow-hidden aspect-[2/3] group">
+                            <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=400&q=80" alt="Summer Festival" class="w-full h-full object-cover">
+                            <span class="absolute top-1 left-1 sm:top-2 sm:left-2 px-1.5 py-0.5 sm:px-2 sm:py-1 bg-red-600 text-white text-xs font-bold rounded">NEW</span>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        </div>
+                    </label>
+                    <label for="modal-7" class="modal-backdrop fixed inset-0 bg-black z-40 cursor-pointer"></label>
+                    <div class="movie-modal fixed inset-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:w-[90%] sm:max-w-xl z-50 p-4 sm:p-0">
+                        <div class="bg-slate-900 rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl h-full sm:h-auto max-h-[85vh] overflow-y-auto">
+                            <div class="relative h-40 sm:h-48 md:h-64">
+                                <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=800&q=80" alt="Summer Festival" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+                                <label for="modal-7" class="absolute top-2 right-2 sm:top-4 sm:right-4 w-8 h-8 bg-black/50 rounded-full flex items-center justify-center cursor-pointer hover:bg-black/70">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                                </label>
+                                <span class="absolute top-2 left-2 sm:top-4 sm:left-4 px-2 py-0.5 sm:px-3 sm:py-1 bg-red-600 text-white text-xs sm:text-sm font-bold rounded">NEW RELEASE</span>
+                            </div>
+                            <div class="p-4 sm:p-6">
+                                <h3 class="text-lg sm:text-xl font-bold mb-2">Summer Festival</h3>
+                                <p class="text-gray-300 text-sm mb-4">The hottest new release of the season.</p>
+                                <button class="w-full py-2 sm:py-3 bg-white text-black font-semibold rounded-lg hover:bg-gray-200 text-sm sm:text-base">Play</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex-shrink-0 w-28 sm:w-36 md:w-44 lg:w-56 snap-start">
+                    <input type="checkbox" id="modal-8" class="modal-trigger" autocomplete="off">
+                    <label for="modal-8" class="block cursor-pointer">
+                        <div class="movie-card relative rounded-lg sm:rounded-xl overflow-hidden aspect-[2/3] group">
+                            <img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=400&q=80" alt="Street Racing" class="w-full h-full object-cover">
+                            <span class="absolute top-1 left-1 sm:top-2 sm:left-2 px-1.5 py-0.5 sm:px-2 sm:py-1 bg-red-600 text-white text-xs font-bold rounded">NEW</span>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        </div>
+                    </label>
+                    <label for="modal-8" class="modal-backdrop fixed inset-0 bg-black z-40 cursor-pointer"></label>
+                    <div class="movie-modal fixed inset-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:w-[90%] sm:max-w-xl z-50 p-4 sm:p-0">
+                        <div class="bg-slate-900 rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl h-full sm:h-auto max-h-[85vh] overflow-y-auto">
+                            <div class="relative h-40 sm:h-48 md:h-64">
+                                <img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=800&q=80" alt="Street Racing" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+                                <label for="modal-8" class="absolute top-2 right-2 sm:top-4 sm:right-4 w-8 h-8 bg-black/50 rounded-full flex items-center justify-center cursor-pointer hover:bg-black/70">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                                </label>
+                            </div>
+                            <div class="p-4 sm:p-6">
+                                <h3 class="text-lg sm:text-xl font-bold mb-2">Street Racing</h3>
+                                <p class="text-gray-300 text-sm mb-4">High octane action.</p>
+                                <button class="w-full py-2 sm:py-3 bg-white text-black font-semibold rounded-lg hover:bg-gray-200 text-sm sm:text-base">Play</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex-shrink-0 w-28 sm:w-36 md:w-44 lg:w-56 snap-start">
+                    <input type="checkbox" id="modal-9" class="modal-trigger" autocomplete="off">
+                    <label for="modal-9" class="block cursor-pointer">
+                        <div class="movie-card relative rounded-lg sm:rounded-xl overflow-hidden aspect-[2/3] group">
+                            <img src="https://images.unsplash.com/photo-1524712245354-2c4e5e7121c0?w=400&q=80" alt="Dark Knight" class="w-full h-full object-cover">
+                            <span class="absolute top-1 left-1 sm:top-2 sm:left-2 px-1.5 py-0.5 sm:px-2 sm:py-1 bg-red-600 text-white text-xs font-bold rounded">NEW</span>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        </div>
+                    </label>
+                    <label for="modal-9" class="modal-backdrop fixed inset-0 bg-black z-40 cursor-pointer"></label>
+                    <div class="movie-modal fixed inset-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:w-[90%] sm:max-w-xl z-50 p-4 sm:p-0">
+                        <div class="bg-slate-900 rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl h-full sm:h-auto max-h-[85vh] overflow-y-auto">
+                            <div class="relative h-40 sm:h-48 md:h-64">
+                                <img src="https://images.unsplash.com/photo-1524712245354-2c4e5e7121c0?w=800&q=80" alt="Dark Knight" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+                                <label for="modal-9" class="absolute top-2 right-2 sm:top-4 sm:right-4 w-8 h-8 bg-black/50 rounded-full flex items-center justify-center cursor-pointer hover:bg-black/70">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                                </label>
+                            </div>
+                            <div class="p-4 sm:p-6">
+                                <h3 class="text-lg sm:text-xl font-bold mb-2">Dark Knight Rises</h3>
+                                <p class="text-gray-300 text-sm mb-4">The legend continues.</p>
+                                <button class="w-full py-2 sm:py-3 bg-white text-black font-semibold rounded-lg hover:bg-gray-200 text-sm sm:text-base">Play</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex-shrink-0 w-28 sm:w-36 md:w-44 lg:w-56 snap-start">
+                    <input type="checkbox" id="modal-10" class="modal-trigger" autocomplete="off">
+                    <label for="modal-10" class="block cursor-pointer">
+                        <div class="movie-card relative rounded-lg sm:rounded-xl overflow-hidden aspect-[2/3] group">
+                            <img src="https://images.unsplash.com/photo-1460881680093-7b3b4c5a8a68?w=400&q=80" alt="Abstract Art" class="w-full h-full object-cover">
+                            <span class="absolute top-1 left-1 sm:top-2 sm:left-2 px-1.5 py-0.5 sm:px-2 sm:py-1 bg-red-600 text-white text-xs font-bold rounded">NEW</span>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        </div>
+                    </label>
+                    <label for="modal-10" class="modal-backdrop fixed inset-0 bg-black z-40 cursor-pointer"></label>
+                    <div class="movie-modal fixed inset-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:w-[90%] sm:max-w-xl z-50 p-4 sm:p-0">
+                        <div class="bg-slate-900 rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl h-full sm:h-auto max-h-[85vh] overflow-y-auto">
+                            <div class="relative h-40 sm:h-48 md:h-64">
+                                <img src="https://images.unsplash.com/photo-1460881680093-7b3b4c5a8a68?w=800&q=80" alt="Abstract Art" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+                                <label for="modal-10" class="absolute top-2 right-2 sm:top-4 sm:right-4 w-8 h-8 bg-black/50 rounded-full flex items-center justify-center cursor-pointer hover:bg-black/70">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                                </label>
+                            </div>
+                            <div class="p-4 sm:p-6">
+                                <h3 class="text-lg sm:text-xl font-bold mb-2">Abstract Art</h3>
+                                <p class="text-gray-300 text-sm mb-4">A visual masterpiece.</p>
+                                <button class="w-full py-2 sm:py-3 bg-white text-black font-semibold rounded-lg hover:bg-gray-200 text-sm sm:text-base">Play</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex-shrink-0 w-28 sm:w-36 md:w-44 lg:w-56 snap-start">
+                    <input type="checkbox" id="modal-11" class="modal-trigger" autocomplete="off">
+                    <label for="modal-11" class="block cursor-pointer">
+                        <div class="movie-card relative rounded-lg sm:rounded-xl overflow-hidden aspect-[2/3] group">
+                            <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=400&q=80" alt="Space Odyssey" class="w-full h-full object-cover">
+                            <span class="absolute top-1 left-1 sm:top-2 sm:left-2 px-1.5 py-0.5 sm:px-2 sm:py-1 bg-red-600 text-white text-xs font-bold rounded">NEW</span>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        </div>
+                    </label>
+                    <label for="modal-11" class="modal-backdrop fixed inset-0 bg-black z-40 cursor-pointer"></label>
+                    <div class="movie-modal fixed inset-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:w-[90%] sm:max-w-xl z-50 p-4 sm:p-0">
+                        <div class="bg-slate-900 rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl h-full sm:h-auto max-h-[85vh] overflow-y-auto">
+                            <div class="relative h-40 sm:h-48 md:h-64">
+                                <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=800&q=80" alt="Space Odyssey" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+                                <label for="modal-11" class="absolute top-2 right-2 sm:top-4 sm:right-4 w-8 h-8 bg-black/50 rounded-full flex items-center justify-center cursor-pointer hover:bg-black/70">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                                </label>
+                            </div>
+                            <div class="p-4 sm:p-6">
+                                <h3 class="text-lg sm:text-xl font-bold mb-2">Space Odyssey</h3>
+                                <p class="text-gray-300 text-sm mb-4">Journey to infinity.</p>
+                                <button class="w-full py-2 sm:py-3 bg-white text-black font-semibold rounded-lg hover:bg-gray-200 text-sm sm:text-base">Play</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         BROWSE ALL MOVIES - Responsive Grid
+    -->
+    <section id="premium" class="relative z-20 py-6 sm:py-8">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8">
+            <h2 class="text-lg sm:text-xl lg:text-2xl font-bold mb-4 sm:mb-6 flex items-center">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6 mr-2 text-yellow-500" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                </svg>
+                Browse All Movies
+            </h2>
+            
+            <!-- Responsive Grid: 2 cols mobile, 3 cols small tablet, 4 cols tablet, 6 cols desktop -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-3 md:gap-4">
+                
+                <!-- Grid Movie 1 -->
+                <div class="relative group">
+                    <input type="checkbox" id="modal-g1" class="modal-trigger" autocomplete="off">
+                    <label for="modal-g1" class="block cursor-pointer">
+                        <div class="movie-card rounded-lg sm:rounded-xl overflow-hidden aspect-[2/3]">
+                            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80" alt="Mountain Peak" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <svg class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-white opacity-0 group-hover:opacity-100 transition-opacity" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                    </label>
+                    <label for="modal-g1" class="modal-backdrop fixed inset-0 bg-black z-40 cursor-pointer"></label>
+                    <div class="movie-modal fixed inset-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:w-[92%] sm:max-w-lg md:max-w-xl z-50 p-3 sm:p-0">
+                        <div class="bg-slate-900 rounded-xl overflow-hidden h-full sm:h-auto max-h-[90vh] overflow-y-auto">
+                            <div class="relative h-32 sm:h-40 md:h-48">
+                                <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Mountain Peak" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+                                <label for="modal-g1" class="absolute top-2 right-2 sm:top-3 sm:right-3 w-7 h-7 sm:w-8 sm:h-8 bg-black/50 rounded-full flex items-center justify-center cursor-pointer hover:bg-black/70">
+                                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                                </label>
+                            </div>
+                            <div class="p-3 sm:p-4">
+                                <h3 class="text-base sm:text-lg font-bold mb-1 sm:mb-2">Mountain Peak</h3>
+                                <p class="text-xs sm:text-sm text-gray-400 mb-2 sm:mb-3">Adventure • 2h 05m</p>
+                                <button class="w-full py-2 bg-white text-black font-semibold rounded-lg text-sm">Play</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Grid Movie 2 - Premium -->
+                <div class="relative group">
+                    <input type="checkbox" id="modal-g2" class="modal-trigger" autocomplete="off">
+                    <label for="modal-g2" class="block cursor-pointer">
+                        <div class="movie-card rounded-lg sm:rounded-xl overflow-hidden aspect-[2/3]">
+                            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=400&q=80" alt="Valley Dreams" class="w-full h-full object-cover">
+                            <div class="absolute top-1 right-1 sm:top-2 sm:right-2 premium-badge">
+                                <div class="w-5 h-5 sm:w-6 sm:h-6 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center">
+                                    <svg class="w-3 h-3 sm:w-4 sm:h-4 text-yellow-900" fill="currentColor" viewBox="0 0 24 24"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>
+                                </div>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <svg class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-white opacity-0 group-hover:opacity-100 transition-opacity" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                    </label>
+                    <label for="modal-g2" class="modal-backdrop fixed inset-0 bg-black z-40 cursor-pointer"></label>
+                    <div class="movie-modal fixed inset-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:w-[92%] sm:max-w-lg md:max-w-xl z-50 p-3 sm:p-0">
+                        <div class="bg-slate-900 rounded-xl overflow-hidden h-full sm:h-auto max-h-[90vh] overflow-y-auto">
+                            <div class="relative h-32 sm:h-40 md:h-48">
+                                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80" alt="Valley Dreams" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+                                <label for="modal-g2" class="absolute top-2 right-2 sm:top-3 sm:right-3 w-7 h-7 sm:w-8 sm:h-8 bg-black/50 rounded-full flex items-center justify-center cursor-pointer hover:bg-black/70">
+                                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                                </label>
+                            </div>
+                            <div class="p-3 sm:p-4">
+                                <h3 class="text-base sm:text-lg font-bold mb-1 sm:mb-2">Valley Dreams</h3>
+                                <p class="text-xs sm:text-sm text-gray-400 mb-2 sm:mb-3">Drama • 1h 55m</p>
+                                <button class="w-full py-2 bg-gradient-to-r from-yellow-500 to-yellow-600 text-black font-semibold rounded-lg text-sm">Premium</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Grid Movies 3-12 (abbreviated - same pattern) -->
+                <div class="relative group">
+                    <input type="checkbox" id="modal-g3" class="modal-trigger" autocomplete="off">
+                    <label for="modal-g3" class="block cursor-pointer">
+                        <div class="movie-card rounded-lg sm:rounded-xl overflow-hidden aspect-[2/3]">
+                            <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=400&q=80" alt="Waterfall" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <svg class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-white opacity-0 group-hover:opacity-100 transition-opacity" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                    </label>
+                    <label for="modal-g3" class="modal-backdrop fixed inset-0 bg-black z-40 cursor-pointer"></label>
+                    <div class="movie-modal fixed inset-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:w-[92%] sm:max-w-lg md:max-w-xl z-50 p-3 sm:p-0">
+                        <div class="bg-slate-900 rounded-xl overflow-hidden h-full sm:h-auto max-h-[90vh] overflow-y-auto">
+                            <div class="relative h-32 sm:h-40 md:h-48">
+                                <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=600&q=80" alt="Waterfall" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+                                <label for="modal-g3" class="absolute top-2 right-2 sm:top-3 sm:right-3 w-7 h-7 sm:w-8 sm:h-8 bg-black/50 rounded-full flex items-center justify-center cursor-pointer hover:bg-black/70">
+                                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                                </label>
+                            </div>
+                            <div class="p-3 sm:p-4">
+                                <h3 class="text-base sm:text-lg font-bold mb-1 sm:mb-2">Waterfall</h3>
+                                <p class="text-xs sm:text-sm text-gray-400 mb-2 sm:mb-3">Nature • 1h 30m</p>
+                                <button class="w-full py-2 bg-white text-black font-semibold rounded-lg text-sm">Play</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative group">
+                    <input type="checkbox" id="modal-g4" class="modal-trigger" autocomplete="off">
+                    <label for="modal-g4" class="block cursor-pointer">
+                        <div class="movie-card rounded-lg sm:rounded-xl overflow-hidden aspect-[2/3]">
+                            <img src="https://images.unsplash.com/photo-1507400492013-162706c8c05e?w=400&q=80" alt="Ocean Blue" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <svg class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-white opacity-0 group-hover:opacity-100 transition-opacity" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                    </label>
+                    <label for="modal-g4" class="modal-backdrop fixed inset-0 bg-black z-40 cursor-pointer"></label>
+                    <div class="movie-modal fixed inset-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:w-[92%] sm:max-w-lg md:max-w-xl z-50 p-3 sm:p-0">
+                        <div class="bg-slate-900 rounded-xl overflow-hidden h-full sm:h-auto max-h-[90vh] overflow-y-auto">
+                            <div class="relative h-32 sm:h-40 md:h-48">
+                                <img src="https://images.unsplash.com/photo-1507400492013-162706c8c05e?w=600&q=80" alt="Ocean Blue" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+                                <label for="modal-g4" class="absolute top-2 right-2 sm:top-3 sm:right-3 w-7 h-7 sm:w-8 sm:h-8 bg-black/50 rounded-full flex items-center justify-center cursor-pointer hover:bg-black/70">
+                                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                                </label>
+                            </div>
+                            <div class="p-3 sm:p-4">
+                                <h3 class="text-base sm:text-lg font-bold mb-1 sm:mb-2">Ocean Blue</h3>
+                                <p class="text-xs sm:text-sm text-gray-400 mb-2 sm:mb-3">Documentary • 2h 00m</p>
+                                <button class="w-full py-2 bg-white text-black font-semibold rounded-lg text-sm">Play</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative group">
+                    <input type="checkbox" id="modal-g5" class="modal-trigger" autocomplete="off">
+                    <label for="modal-g5" class="block cursor-pointer">
+                        <div class="movie-card rounded-lg sm:rounded-xl overflow-hidden aspect-[2/3]">
+                            <img src="https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?w=400&q=80" alt="Forest Green" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <svg class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-white opacity-0 group-hover:opacity-100 transition-opacity" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                    </label>
+                    <label for="modal-g5" class="modal-backdrop fixed inset-0 bg-black z-40 cursor-pointer"></label>
+                    <div class="movie-modal fixed inset-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:w-[92%] sm:max-w-lg md:max-w-xl z-50 p-3 sm:p-0">
+                        <div class="bg-slate-900 rounded-xl overflow-hidden h-full sm:h-auto max-h-[90vh] overflow-y-auto">
+                            <div class="relative h-32 sm:h-40 md:h-48">
+                                <img src="https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?w=600&q=80" alt="Forest Green" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+                                <label for="modal-g5" class="absolute top-2 right-2 sm:top-3 sm:right-3 w-7 h-7 sm:w-8 sm:h-8 bg-black/50 rounded-full flex items-center justify-center cursor-pointer hover:bg-black/70">
+                                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                                </label>
+                            </div>
+                            <div class="p-3 sm:p-4">
+                                <h3 class="text-base sm:text-lg font-bold mb-1 sm:mb-2">Forest Green</h3>
+                                <p class="text-xs sm:text-sm text-gray-400 mb-2 sm:mb-3">Nature • 1h 45m</p>
+                                <button class="w-full py-2 bg-white text-black font-semibold rounded-lg text-sm">Play</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative group">
+                    <input type="checkbox" id="modal-g6" class="modal-trigger" autocomplete="off">
+                    <label for="modal-g6" class="block cursor-pointer">
+                        <div class="movie-card rounded-lg sm:rounded-xl overflow-hidden aspect-[2/3]">
+                            <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=400&q=80" alt="Ocean Wave" class="w-full h-full object-cover">
+                            <div class="absolute top-1 right-1 sm:top-2 sm:right-2 premium-badge">
+                                <div class="w-5 h-5 sm:w-6 sm:h-6 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center">
+                                    <svg class="w-3 h-3 sm:w-4 sm:h-4 text-yellow-900" fill="currentColor" viewBox="0 0 24 24"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>
+                                </div>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <svg class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-white opacity-0 group-hover:opacity-100 transition-opacity" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                    </label>
+                    <label for="modal-g6" class="modal-backdrop fixed inset-0 bg-black z-40 cursor-pointer"></label>
+                    <div class="movie-modal fixed inset-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:w-[92%] sm:max-w-lg md:max-w-xl z-50 p-3 sm:p-0">
+                        <div class="bg-slate-900 rounded-xl overflow-hidden h-full sm:h-auto max-h-[90vh] overflow-y-auto">
+                            <div class="relative h-32 sm:h-40 md:h-48">
+                                <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=600&q=80" alt="Ocean Wave" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+                                <label for="modal-g6" class="absolute top-2 right-2 sm:top-3 sm:right-3 w-7 h-7 sm:w-8 sm:h-8 bg-black/50 rounded-full flex items-center justify-center cursor-pointer hover:bg-black/70">
+                                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                                </label>
+                            </div>
+                            <div class="p-3 sm:p-4">
+                                <h3 class="text-base sm:text-lg font-bold mb-1 sm:mb-2">Ocean Wave</h3>
+                                <p class="text-xs sm:text-sm text-gray-400 mb-2 sm:mb-3">Action • 2h 15m</p>
+                                <button class="w-full py-2 bg-gradient-to-r from-yellow-500 to-yellow-600 text-black font-semibold rounded-lg text-sm">Premium</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FAQ SECTION - Mobile Responsive
+    -->
+    <section id="faq" class="relative z-20 py-8 sm:py-12 md:py-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold mb-6 sm:mb-8 text-center">Frequently Asked Questions</h2>
+            
+            <div class="space-y-2 sm:space-y-3">
+                
+                <details class="bg-slate-800 rounded-lg sm:rounded-xl overflow-hidden group">
+                    <summary class="flex items-center justify-between cursor-pointer p-4 sm:p-5 md:p-6 hover:bg-slate-700/50 transition-colors list-none">
+                        <span class="text-sm sm:text-base md:text-lg font-medium pr-4">What is StreamFlix?</span>
+                        <svg class="accordion-icon w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                        </svg>
+                    </summary>
+                    <div class="px-4 sm:px-5 md:px-6 pb-4 sm:pb-5 md:pb-6 text-gray-300 text-sm sm:text-base">
+                        <p>StreamFlix is a premium movie streaming service that offers unlimited access to thousands of movies, documentaries, and TV shows.</p>
+                    </div>
+                </details>
+                
+                <details class="bg-slate-800 rounded-lg sm:rounded-xl overflow-hidden group">
+                    <summary class="flex items-center justify-between cursor-pointer p-4 sm:p-5 md:p-6 hover:bg-slate-700/50 transition-colors list-none">
+                        <span class="text-sm sm:text-base md:text-lg font-medium pr-4">How much does StreamFlix cost?</span>
+                        <svg class="accordion-icon w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                        </svg>
+                    </summary>
+                    <div class="px-4 sm:px-5 md:px-6 pb-4 sm:pb-5 md:pb-6 text-gray-300 text-sm sm:text-base">
+                        <p>We offer plans starting at $8.99/month for basic, $15.99/month for Premium, and $22.99/month for Family plans.</p>
+                    </div>
+                </details>
+                
+                <details class="bg-slate-800 rounded-lg sm:rounded-xl overflow-hidden group">
+                    <summary class="flex items-center justify-between cursor-pointer p-4 sm:p-5 md:p-6 hover:bg-slate-700/50 transition-colors list-none">
+                        <span class="text-sm sm:text-base md:text-lg font-medium pr-4">Can I download movies offline?</span>
+                        <svg class="accordion-icon w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                        </svg>
+                    </summary>
+                    <div class="px-4 sm:px-5 md:px-6 pb-4 sm:pb-5 md:pb-6 text-gray-300 text-sm sm:text-base">
+                        <p>Yes! Premium subscribers can download movies and shows for offline viewing in HD or 4K quality.</p>
+                    </div>
+                </details>
+                
+                <details class="bg-slate-800 rounded-lg sm:rounded-xl overflow-hidden group">
+                    <summary class="flex items-center justify-between cursor-pointer p-4 sm:p-5 md:p-6 hover:bg-slate-700/50 transition-colors list-none">
+                        <span class="text-sm sm:text-base md:text-lg font-medium pr-4">How many devices can I watch on?</span>
+                        <svg class="accordion-icon w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                        </svg>
+                    </summary>
+                    <div class="px-4 sm:px-5 md:px-6 pb-4 sm:pb-5 md:pb-6 text-gray-300 text-sm sm:text-base">
+                        <p>Basic: 1 device, Standard: 2 devices, Premium: up to 4 devices simultaneously.</p>
+                    </div>
+                </details>
+                
+                <details class="bg-slate-800 rounded-lg sm:rounded-xl overflow-hidden group">
+                    <summary class="flex items-center justify-between cursor-pointer p-4 sm:p-5 md:p-6 hover:bg-slate-700/50 transition-colors list-none">
+                        <span class="text-sm sm:text-base md:text-lg font-medium pr-4">Is it safe for family viewing?</span>
+                        <svg class="accordion-icon w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                        </svg>
+                    </summary>
+                    <div class="px-4 sm:px-5 md:px-6 pb-4 sm:pb-5 md:pb-6 text-gray-300 text-sm sm:text-base">
+                        <p>Absolutely! We offer parental controls, kid-safe profiles, and age-appropriate content ratings.</p>
+                    </div>
+                </details>
+                
+            </div>
+            
+            <div class="mt-8 sm:mt-10 text-center">
+                <p class="text-gray-400 mb-3 sm:mb-4 text-sm sm:text-base">Still have questions?</p>
+                <button class="px-6 sm:px-8 py-2 sm:py-3 bg-slate-700 hover:bg-slate-600 text-white font-medium rounded-lg transition-colors text-sm sm:text-base">
+                    Contact Support
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER - Mobile Responsive
+    -->
+    <footer class="relative z-20 bg-slate-950 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 md:py-12">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 mb-6 sm:mb-8">
+                
+                <div>
+                    <h3 class="text-xs sm:text-sm font-semibold text-white mb-3 sm:mb-4">Browse</h3>
+                    <ul class="space-y-1.5 sm:space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white text-xs sm:text-sm transition-colors">Movies</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white text-xs sm:text-sm transition-colors">TV Shows</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white text-xs sm:text-sm transition-colors">Documentaries</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xs sm:text-sm font-semibold text-white mb-3 sm:mb-4">Help</h3>
+                    <ul class="space-y-1.5 sm:space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white text-xs sm:text-sm transition-colors">Account & Billing</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white text-xs sm:text-sm transition-colors">Accessibility</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white text-xs sm:text-sm transition-colors">Help Center</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xs sm:text-sm font-semibold text-white mb-3 sm:mb-4">Legal</h3>
+                    <ul class="space-y-1.5 sm:space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white text-xs sm:text-sm transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white text-xs sm:text-sm transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white text-xs sm:text-sm transition-colors">Cookie Preferences</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xs sm:text-sm font-semibold text-white mb-3 sm:mb-4">Connect</h3>
+                    <div class="flex space-x-3 sm:space-x-4 mb-4 sm:mb-6">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                        </a>
+                    </div>
+                    
+                    <!-- Security Badge -->
+                    <div class="flex items-center space-x-2 bg-slate-800/50 rounded-lg p-2 sm:p-3">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-green-500" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+                        </svg>
+                        <div class="text-xs">
+                            <p class="text-green-500 font-semibold">Secure SSL</p>
+                            <p class="text-gray-400">256-bit Encryption</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer Bottom -->
+            <div class="pt-6 sm:pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                    <div class="w-8 h-8 bg-netflix-red rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2zm0 2v12h16V6H4z"/>
+                        </svg>
+                    </div>
+                    <span class="text-lg font-bold">Stream<span class="text-netflix-red">Flix</span></span>
+                </div>
+                <p class="text-gray-500 text-xs sm:text-sm text-center md:text-right">
+                    &copy; 2024 StreamFlix. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
